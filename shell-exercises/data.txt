@@ -1,0 +1,7 @@
+apple 12 red
+banana 5 yellow
+mango 15 red
+apple 8 red
+grapes 20 black
+banana 3 yellow
+orange 14 orange

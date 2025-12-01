@@ -1,0 +1,7 @@
+apple is a fruit.
+I like apple pie and apple juice.
+Pineapple is not the same as apple.
+APPLE can be written in uppercase.
+This line has no fruit.
+apple Apple aPPle
+

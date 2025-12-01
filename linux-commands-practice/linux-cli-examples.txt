@@ -1,0 +1,78 @@
+1.Search for a specific word “apple” in a file and count it.
+==> cat fruits.txt | grep -oi "apple" | wc -l
+
+2. Show current users logged in.
+==> who
+
+3. Show total number of .txt files in current directory.
+==> find . -type f -name "*.txt" | wc -l
+==> find ~/nov-2025/ -type f -name "*.txt" | wc -l
+==> ls *.txt | wc -l
+
+4. Show list of all system users from /etc/passwd.
+==> cut -d ":" -f 1 /etc/passwd
+
+5. Find how many times a word and each match should be on newline.
+==>
+#!/bin/bash
+#Find how many times a word and each match should be on newline.
+read -p "Enter word: " word
+echo "matches found: "
+grep -o "$word" fruits.txt
+echo "total Count: "
+grep -o "$word" fruits.txt | wc -l
+
+6. Show running processes and search for "root".
+==> ps -ef | grep "root" 
+
+7. Show only .log files and sort them alphabetically.
+==> find . -type f -name "*.log" | sort #current directory
+==> sudo find / -type f -name "*.log" | wc -l #root directory
+
+8. See disk space and filter "drivers”.
+==> df -ef
+==> ps aux
+==> ps aux | grep "driver"
+
+9. Sort names alphabetically and remove duplicates.
+==> sort names.txt | uniq
+
+10. Find all .log files modified in last 1 day.
+==> find . -type f -name "*.log" -mtime -1
+
+11. Delete .tmp files older than 7 days.
+==> find . -type f -name "*.tmp" -mtime +7 -delete
+
+12. Count how many .java files exist in a project.
+==> find . -type f -name "*.java" | wc -l
+
+13. Create the access.log file with the following contents.
+192.168.0.2 - - [03/Aug/2025:10:01:23 +0000] "GET /index.html HTTP/1.1" 200 1024
+192.168.0.3 - - [03/Aug/2025:10:01:24 +0000] "POST /login HTTP/1.1" 200 512
+192.168.0.2 - - [03/Aug/2025:10:01:25 +0000] "GET /about HTTP/1.1" 200 2048
+192.168.0.4 - - [03/Aug/2025:10:01:26 +0000] "GET /index.html HTTP/1.1" 200 1024
+192.168.0.2 - - [03/Aug/2025:10:01:27 +0000] "GET /contact HTTP/1.1" 404 256
+192.168.0.3 - - [03/Aug/2025:10:01:28 +0000] "GET /profile HTTP/1.1" 200 512
+192.168.0.2 - - [03/Aug/2025:10:01:29 +0000] "GET /products HTTP/1.1" 200 3072
+192.168.0.2 - - [03/Aug/2025:10:01:30 +0000] "GET /cart HTTP/1.1" 200 4096
+
+ Count how many times the log was accessed.
+==> wc -l access.log
+
+ Show only lines where status code is 404
+==> awk '$9 == 404' access.log
+
+ List all unique IPs that accessed the server. Please note, IP means example,
+192.168.0.2.
+==> awk '{print $1}' access.log | sort | uniq
+
+ Count how many requests were POST
+==> grep "\"POST" access.log | wc -l
+
+ List all requested URLs
+==> awk '{print $7}' access.log
+
+ Find which IPs triggered 404 errors
+==> awk '$9 == 404 {print $1}' access.log | sort | uniq
+
+
